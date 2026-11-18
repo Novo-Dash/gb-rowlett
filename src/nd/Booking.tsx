@@ -47,6 +47,9 @@ export function BookingProvider({ children }: { children: ReactNode }) {
   const [hint, setHint] = useState<BookingHint | null>(null)
   const opener = useRef<HTMLElement | null>(null)
   const open = useCallback((h?: BookingHint) => {
+    // Every booking CTA (#book link or open() from a card) ends here, so this is the button click.
+    fbTrack({ custom: 'ClickButton' }, { content_name: 'Trial Booking' })
+    gaTrack('click_button', { content_name: 'Trial Booking' })
     opener.current = (document.activeElement as HTMLElement | null) ?? null
     setHint(h ?? { origin: 'unknown' })
   }, [])
