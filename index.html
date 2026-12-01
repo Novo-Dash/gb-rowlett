@@ -86,5 +86,11 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <!-- nd:natal · só na LP principal · desliga sozinho em 26/dez -->
+    <script>
+    window.ND_NATAL={"nav":"none","hover":"none","routes":{"/":{"anchor":".nav__card","nav":"pineGarland","hover":"gingerPeek"}}};
+    addEventListener("load",function(){setTimeout(function(){var s=document.createElement("script");s.src="/nd-natal.js";document.body.appendChild(s)},1200)});
+    </script>
+    <!-- /nd:natal -->
   </body>
 </html>
