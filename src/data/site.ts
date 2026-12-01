@@ -30,19 +30,21 @@ export const site = {
   url: 'https://gbrowlett.com',
   /** [CONFIRMAR] @gbrowlett existe? null = pendência, nunca ícone vazio. (§20 #15) */
   socials: { instagram: 'https://www.instagram.com/gbrowlett/' as string | null, facebook: null as string | null },
-  /** [CONFIRMAR] data e hora da abertura. null = contador não aparece. (§20 #1) */
-  openingISO: null as string | null,
-  openingLabel: null as string | null,
+  /** Abertura: 7 de dezembro de 2026, 9h (Chicago). Liga o contador, o carimbo de dias
+      na oferta e o desligamento automático da oferta depois da data (prerender). (§20 #1) */
+  openingISO: '2026-12-07T09:00:00-06:00' as string | null,
+  openingLabel: 'December 7' as string | null,
   /** [CONFIRMAR] primeira aula. (§20 #1) */
   firstClassesLabel: null as string | null,
   /** O filme do hero: o b-roll da obra existe (IMG_1600/1601.MOV em Obras GB) mas
       ainda não chegou em brand/video (>10 MB no conector). Poster AVIF até lá. (§20 #19) */
   heroFilm: { mobile: null as string | null, desktop: null as string | null },
-  /** Embed do Maps no endereço exato (destino final do redirect, responde 200). */
-  mapsEmbedSrc:
-    'https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1s3503+Rowlett+Rd+Bldg+K+Suite+302,+Rowlett,+TX+75088!6i16',
+  /** Mapa e rota pelo PERFIL DA EMPRESA no Google ("Gracie Barra Rowlett"), não pelo
+      endereço: o endereço cai na Rowlett Rd, e a academia faz frente para a Miller Rd
+      (pedido do cliente, 20 out 2026). O pino do perfil quem controla é o dono. */
+  mapsEmbedSrc: 'https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1sGracie+Barra+Rowlett,+Rowlett,+TX!6i16',
   directionsHref:
-    'https://www.google.com/maps/dir/?api=1&destination=3503+Rowlett+Rd+Bldg+K+Suite+302,+Rowlett,+TX+75088',
+    'https://www.google.com/maps/dir/?api=1&destination=Gracie+Barra+Rowlett%2C+3503+Rowlett+Rd+Bldg+K+Suite+302%2C+Rowlett%2C+TX+75088',
   coachName: 'Andre Carepa',
   coachYears: 27,
 }
@@ -50,9 +52,9 @@ export const site = {
 /* ── A oferta ──────────────────────────────────────────────────────── */
 export const pricing = {
   founding: { amount: 87, period: 'every two weeks', enrollment: 0 },
-  standard: { amount: 107, period: 'every two weeks', enrollment: 47 },
+  standard: { amount: 107, period: 'every two weeks', enrollment: 47, uniform: 199 },
   adultsAccess: 'unlimited',
-  kidsPerWeek: 3,
+  kidsAccess: 'unlimited',
   /** [CONFIRMAR] preço da família, com número. (§20 #7) */
   family: null as string | null,
   /** [CONFIRMAR] o $87 vale enquanto o membro treinar? (§20 #4) */
@@ -82,9 +84,9 @@ export const tiers: Tier[] = [
     order: 'I',
     label: 'The First 50',
     seats: 50,
-    claimed: null, // [CONFIRMAR] vagas já tomadas (§20 #2)
+    claimed: 38, // vagas já tomadas (Adryan, 9 nov 2026: 38 memberships fechadas); atualizar à mão conforme entram
     perk: { title: 'Gracie Barra uniform included', short: 'Uniform included' },
-    perks: ['$87 every two weeks', 'No enrollment fee', 'Gracie Barra uniform included'],
+    perks: ['$87 every two weeks', '$0 enrollment fee (save $47)', 'Gracie Barra uniform included ($199 value)'],
     note: 'The first fifty people to join before the doors open.',
   },
   {
@@ -109,38 +111,6 @@ export const spotsLeft = (t: Tier = openTier): number | null =>
   t.seats === null || t.claimed === null ? null : Math.max(0, t.seats - t.claimed)
 
 
-/* ── Nav ───────────────────────────────────────────────────────────── */
-export const nav = {
-  callLabel: 'Call or text Gracie Barra Rowlett',
-  logoLabel: 'Gracie Barra Rowlett — claim a Founding Member spot',
-  menuOpen: 'Open menu',
-  menuClose: 'Close menu',
-  menu: {
-    classes: {
-      label: 'Classes',
-      links: [
-        { label: 'Little Champions 1 · 4–6', program: 'lc1' as ProgramKey },
-        { label: 'Little Champions 2 · 7–9', program: 'lc2' as ProgramKey },
-        { label: 'Juniors · 10–14', program: 'juniors' as ProgramKey },
-        { label: 'Adults · All Levels', program: 'adults' as ProgramKey },
-      ],
-    },
-    schedule: {
-      label: 'Schedule',
-      links: [
-        { label: 'Weekly schedule', href: '#schedule' },
-        { label: 'The founding offer', href: '#offer' },
-        { label: 'Questions', href: '#faq' },
-      ],
-    },
-    visit: {
-      label: 'Visit',
-      directions: 'Get directions',
-      book: 'Claim a Founding spot',
-    },
-  },
-}
-
 /* ── I · Hero ──────────────────────────────────────────────────────── */
 export const hero = {
   eyebrow: 'Opening soon · Rowlett, TX',
@@ -150,7 +120,8 @@ export const hero = {
     { text: 'never trained.', accent: true },
   ],
   lead: 'Kids from 4, teens and adults. No experience needed. The official Gracie Barra curriculum, led by Andre Carepa, 27 years in jiu-jitsu.',
-  offerLine: 'Founding Members pay $87 every two weeks. No enrollment fee.',
+  /** A oferta em destaque no hero (pedido do João Vitor: "a oferta está muito pequena"). */
+  offer: { label: 'Founding Members', price: '$87', per: 'every two weeks', perks: ['No enrollment fee', 'Uniform included'] },
   cta: 'Claim my Founding Member spot',
   /** Cena 2: a frase da oferta. `w` = largura em em (AdihausDIN Cn Bold Italic,
       scripts/fit-lines.py). As duas linhas grandes usam a mesma largura (a da mais
@@ -178,24 +149,37 @@ export const marquee = {
 
 /* ── II · Oferta de fundação ───────────────────────────────────────── */
 export const offer = {
-  eyebrow: 'The founding offer',
-  title: [{ text: 'Founding Members' }],
-  body: 'Founding Members pay $87 every two weeks with no enrollment fee. Once we open, the standard rate is $107 every two weeks plus a $47 enrollment fee. Adults train unlimited. Kids train 3 classes a week.',
+  /* Copy do cliente (20 out 2026), sem travessões. Três alavancas: exclusividade
+     (só para membros fundadores), valor percebido (uniforme de $199 + matrícula de $47
+     eliminada) e contraste (o que custa depois da abertura, já somado). */
+  eyebrow: 'Founding members only',
+  title: [{ text: 'The first 50 spots.' }],
+  body: 'Join before the doors open and lock in the founding member rate. Adults and kids train unlimited.',
   passLabel: 'Founding Member pass: The First 50 and The Founding Class',
   openPill: 'Open now',
   lockedPill: 'Opens next',
   seatsLabel: (n: number) => `${n} seats`,
-  takenLabel: (c: number, s: number) => `${c} of ${s} taken`,
-  leftLabel: (n: number) => `${n} left`,
+  claimedLabel: (c: number, s: number) => `${c} of ${s} claimed`,
+  leftLabel: (n: number) => `${n} spots remaining`,
+  seatsIntro: 'Only 50 founding member spots available',
   claimedPending: 'First 50 spots already taken: number to confirm',
-  ticketCta: 'Claim a First 50 spot',
+  ticketCta: 'Claim your founding member spot',
   /** O canhoto II: o preço é o mesmo; o que muda é o perk. */
   lockedSamePrice: 'Same $87 every two weeks · No enrollment fee',
   comingSoon: 'Coming soon',
   priceLine: '$87',
   pricePer: 'every two weeks',
+  rateLine: 'Lock in our founding member rate',
   enrollmentLine: 'No enrollment fee',
-  compare: { label: 'After opening', founding: '$87', standard: '$107', per: 'every two weeks', plus: '+ $47 enrollment fee' },
+  /** Cada benefício com o valor ao lado: o visitante não precisa fazer conta. */
+  value: [
+    { text: 'Gracie Barra uniform included', tag: '$199 value' },
+    { text: '$0 enrollment fee', tag: 'Save $47' },
+    { text: 'Special founding member pricing', tag: null },
+  ] as Array<{ text: string; tag: string | null }>,
+  valueTotal: { label: 'Get', amount: '$246', rest: 'in upfront value' },
+  compare: { label: 'After opening', standard: '$107', per: 'every two weeks', plus: '+ $47 enrollment fee + $199 uniform' },
+  fine: 'Founding member offer available for a limited number of spots.',
   stamp: { ring: 'Doors open in · ', label: 'days', sr: 'days to opening' },
 }
 
@@ -287,6 +271,15 @@ export const build = {
     { id: 'doors', image: 'build-4', title: 'New walls and a doorway, drywall still unpainted' },
     { id: 'front', image: 'build-5', title: 'The storefront with the Gracie Barra Jiu-Jitsu & Self-Defense sign installed' },
   ] as const,
+  /** A fase da pintura (fotos do cliente, 20 out 2026): a fileira de cima, a mais recente. */
+  latest: [
+    { id: 'painted', image: 'build-6', title: 'The main training room with the ceiling painted black and the walls white' },
+    { id: 'painter', image: 'build-7', title: 'A painter on a scaffold spraying the ceiling black' },
+    { id: 'wide', image: 'build-8', title: 'The open training floor with scaffolds and paint buckets, ceiling freshly painted' },
+    { id: 'spray', image: 'build-9', title: 'Painting the ceiling while the floor is still covered' },
+    { id: 'black-doors', image: 'build-10', title: 'New doors painted black, tape still on the frames' },
+  ] as const,
+  rowsLabel: { latest: 'The build now: painting', earlier: 'The build earlier: sign, walls and drywall' },
   /** As razões de "why us", só o título (tópicos). */
   plates: ['Beginners are the plan, not the exception.', 'One trip for the whole family.'],
   cta: 'Claim my Founding Member spot',
@@ -336,23 +329,22 @@ export const adultTimesSentence = (() => {
 
 export const scheduleCopy = {
   eyebrow: 'The schedule',
-  title: [{ text: 'Classes from 6 AM to 6:30 PM.' }, { text: 'Pick the one that fits your week.', br: true }],
-  summary: (c: typeof scheduleCounts) => `${c.total} classes a week · ${c.adults} adults · ${c.lc1} Little Champions 1 · ${c.lc2Juniors} LC2 + Juniors`,
+  title: [{ text: 'Our schedule.' }],
+  lead: 'Classes from 6 AM to 6:30 PM, six days a week. Pick the time that keeps you consistent.',
+  summary: (c: typeof scheduleCounts) => `${c.total} classes a week · ${c.adults} adults · ${c.lc1 + c.lc2Juniors} kids`,
   note: (n: number) => `${n} adult classes a week, including 6 AM on Tue/Thu for anyone who has to be at work by 8.`,
-  caption: 'Weekly class schedule by day and time. Each class opens the founding pre-registration with that class picked.',
-  filterLabel: 'Show',
-  filters: [
+  tabsLabel: 'Schedule by program',
+  /** O formato da GB Charleston: abas por público, um card por turma, o selo oficial do programa GB. */
+  tabs: [
     { id: 'all', label: 'All classes' },
+    { id: 'kids', label: 'Kids' },
     { id: 'adults', label: 'Adults + Teens' },
-    { id: 'lc1', label: 'Ages 4–6' },
-    { id: 'lc2-juniors', label: 'Ages 7–14' },
-  ] as Array<{ id: 'all' | SlotKey; label: string }>,
-  timeLabel: 'Time',
-  closed: 'Closed',
-  sunday: { short: 'Sun', long: 'Sunday' },
-  todayLabel: 'Today',
-  dayLabel: 'Day',
+  ] as const,
+  /** Selo oficial GB de cada turma: GBK (kids, verde) e GB1 (adultos, azul). */
+  badge: { adults: 'gb1', lc1: 'gbk', 'lc2-juniors': 'gbk' } as Record<SlotKey, 'gb1' | 'gbk'>,
+  cardAction: 'Claim a spot',
   slotAction: 'Claim a spot in this class',
+  sundayClosed: 'Sunday closed',
 }
 
 /* ── VI · Para os pais ─────────────────────────────────────────────── */
@@ -406,9 +398,9 @@ export const opening = {
   eyebrow: 'Opening day',
   title: [{ text: 'The doors open in' }],
   units: ['days', 'hours', 'min', 'sec'] as const,
-  /** [CONFIRMAR] contador PROVISÓRIO de 30 dias (pedido do Adryan em 09/10/2026), só nesta seção:
-      não liga a data de abertura do site (site.openingISO), que segue null. Trocar pela data real. */
-  countdownISO: '2026-11-08T09:00:00-06:00',
+  /** Reserva do contador quando site.openingISO for null (foi o provisório de 30 dias até 8 nov 2026);
+      com a data real em site.openingISO, a seção usa a real. Mantido igual à abertura. */
+  countdownISO: '2026-12-07T09:00:00-06:00',
   countdownPending: 'Provisional 30-day countdown · confirm the real opening date',
   register: [
     { term: 'Address', value: '3503 Rowlett Rd, Bldg K, Suite 302' },
@@ -439,7 +431,7 @@ export const faq = {
     { q: 'Am I locked into a contract? What if I need to pause?', a: null, pending: 'Contract, cancellation notice, pause rule (§20 #6)' },
     { q: 'Am I charged when I pre-register? When do you open?', a: "We're opening soon in Rowlett, and Founding Members hear the date first.", pending: 'Is anything charged at pre-registration? (§20 #5)' },
     { q: "My teen is 15. Kids' class or adults'?", a: '15- and 16-year-olds train in the adult class, learning the same curriculum.', pending: 'Sparring pairing rule for teens (§20 #12)' },
-    { q: "Do you have a women's class?", a: "Not at launch, but it's in our plans. Women are welcome in Adults All Levels, and you can tell us you're interested on the form.", pending: 'Andre approves this answer (§20 #13)' },
+    { q: "Do you have a women's class?", a: "Not at launch, but it's in our plans. Women are welcome in Adults All Levels.", pending: 'Andre approves this answer (§20 #13)' },
     { q: 'How much does a family pay?', a: null, pending: 'Family price, with the number (§20 #7)' },
   ] satisfies FaqItem[],
   cta: 'Claim my Founding Member spot',
@@ -462,7 +454,6 @@ export const footer = {
   emailLabel: 'Email',
   mapTitle: [{ text: 'Right here in Rowlett' }],
   mapIframeTitle: 'Map: Gracie Barra Rowlett, 3503 Rowlett Rd, Bldg K, Suite 302, Rowlett, TX 75088',
-  facadeAlt: 'The Gracie Barra Rowlett storefront with the sign installed',
   marquee: 'Gracie Barra Rowlett',
   copyright: '© 2026 Gracie Barra Rowlett',
   affiliation: 'Gracie Barra affiliate',
@@ -497,8 +488,6 @@ export const form = {
     namePlaceholder: 'Your full name',
     phonePlaceholder: '(555) 555-0100',
     emailPlaceholder: 'you@email.com',
-    women: "I'm interested in a future women's class", // [CONFIRMAR] (§20 #13)
-    womenPending: "Women's-class interest field: Andre approves",
     errors: {
       name: 'Please enter your full name.',
       email: 'Please enter a valid email address.',
@@ -555,8 +544,6 @@ export const form = {
    Resolveu um item? Tire daqui.
    ════════════════════════════════════════════════════════════════════ */
 export const publishWarnings: string[] = [
-  'Opening date: set site.openingISO. Until then the offer has no day counter and never switches off by itself.',
-  'Opening countdown runs to a PROVISIONAL date (opening.countdownISO, 30 days from 9 Oct 2026): replace it with the real opening.',
   'Founding Class seat limit (tiers: seats).',
   'Does the $87 hold for as long as the member keeps training? (pricing.permanent)',
   'Step 2 of "How to reserve": how soon the confirmation text goes out.',
