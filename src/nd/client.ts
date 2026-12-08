@@ -47,7 +47,7 @@ export default {
     "leadOnly": true,
     "programOverrides": {
       "SYRWWAObqgjo2BLOJ2Ho": {
-        "label": "Little Champions 1 (Ages 4-6)"
+        "label": "Little Champions 1 (Ages 3-6)"
       },
       "E2yDqwt5wfW5VYIGcU4W": {
         "label": "Little Champions 2 (Ages 7-9)"

@@ -6,7 +6,7 @@
      ─ All classes ─ Kids ─ Adults + Teens ─────────────
      ┌▀▀▀▀▀▀▀▀▀▀▀┐ ┌▀▀▀▀▀▀▀▀▀▀▀┐ ┌▀▀▀▀▀▀▀▀▀▀▀┐
      │NAME   GBK │ │NAME   GBK │ │NAME   GB1 │   régua na cor oficial do
-     │AGES 4–6   │ │AGES 7–14  │ │ALL LEVELS │   programa (GBK verde, GB1 azul)
+     │AGES 3–6   │ │AGES 7–14  │ │ALL LEVELS │   programa (GBK verde, GB1 azul)
      │TUE·THU 4:30│ │…          │ │…          │
      │Claim →    │ │           │ │           │
      └───────────┘ └───────────┘ └───────────┘

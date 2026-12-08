@@ -119,7 +119,7 @@ export const hero = {
     { text: "A new Gracie Barra is coming to Rowlett, built for people who've" },
     { text: 'never trained.', accent: true },
   ],
-  lead: 'Kids from 4, teens and adults. No experience needed. The official Gracie Barra curriculum, led by Andre Carepa, 27 years in jiu-jitsu.',
+  lead: 'Kids from 3, teens and adults. No experience needed. The official Gracie Barra curriculum, led by Andre Carepa, 27 years in jiu-jitsu.',
   /** A oferta em destaque no hero (pedido do João Vitor: "a oferta está muito pequena"). */
   offer: { label: 'Founding Members', price: '$87', per: 'every two weeks', perks: ['No enrollment fee', 'Uniform included'] },
   cta: 'Claim my Founding Member spot',
@@ -143,7 +143,7 @@ export const hero = {
 
 /* ── Letreiro em X ─────────────────────────────────────────────────── */
 export const marquee = {
-  red: ['Founding rate before we open', 'No enrollment fee', 'Kids from 4', '18 classes a week'],
+  red: ['Founding rate before we open', 'No enrollment fee', 'Kids from 3', '18 classes a week'],
   navy: ['Rowlett, TX', 'Gracie Barra', 'No experience needed', 'Opening soon'],
 }
 
@@ -210,8 +210,8 @@ export const programs = {
     {
       key: 'lc1',
       title: 'Little Champions 1',
-      tag: 'ages 4–6',
-      line: 'Kids from 4 learn to move, fall and focus, in a class only for their age.', // [CONFIRMAR com copy]
+      tag: 'ages 3–6',
+      line: 'Kids from 3 learn to move, fall and focus, in a class only for their age.', // [CONFIRMAR com copy]
       alt: 'A black-belt instructor kneeling beside a young student in a blue gi on the mat',
       image: 'p-lc1',
       photoPending: null,
@@ -293,7 +293,7 @@ export interface Slot {
 }
 export const scheduleGroups: Record<SlotKey, { label: string; short: string; name: string; sub: string; programs: ProgramKey[]; who: Who }> = {
   adults: { label: 'Adults + Teens · Fundamentals / All Levels', short: 'Adults + Teens', name: 'Adults + Teens', sub: 'All levels', programs: ['adults'], who: 'me' },
-  lc1: { label: 'Little Champions 1 (4–6)', short: 'LC1 · 4–6', name: 'Little Champions 1', sub: 'Ages 4–6', programs: ['lc1'], who: 'child' },
+  lc1: { label: 'Little Champions 1 (3–6)', short: 'LC1 · 3–6', name: 'Little Champions 1', sub: 'Ages 3–6', programs: ['lc1'], who: 'child' },
   'lc2-juniors': { label: 'LC2 + Juniors (7–14)', short: 'LC2 + Juniors · 7–14', name: 'LC2 + Juniors', sub: 'Ages 7–14', programs: ['lc2', 'juniors'], who: 'child' },
 }
 export const schedule: { day: string; long: string; slots: Slot[] }[] = [
@@ -356,7 +356,7 @@ export const parents = {
   answerer: 'Gracie Barra Rowlett',
   /** `image` é o fundo de cada card (fotos definitivas do Adryan). */
   items: [
-    { q: 'Is it safe?', a: "There's no striking in jiu-jitsu, and a tap always means stop. Kids train by age group: a 4-year-old never trains with a 12-year-old.", image: 'parents-1' as const },
+    { q: 'Is it safe?', a: "There's no striking in jiu-jitsu, and a tap always means stop. Kids train by age group: a 3-year-old never trains with a 12-year-old.", image: 'parents-1' as const },
     { q: 'Will it make my child aggressive?', a: 'Jiu-jitsu is built on leverage and control, not hitting, and kids practice staying calm when something is hard.', image: 'parents-2' as const },
     { q: "Will the coach know my child's name?", a: "You're joining before we open, so you're among the first families we get to know.", image: 'parents-3' as const },
   ],
@@ -424,7 +424,7 @@ export const faq = {
   title: [{ text: 'Good questions.' }],
   items: [
     { q: "I've never trained. Will I be the worst person in the room?", a: "Everyone on that mat was new once. Classes start from zero, and since the academy is new, you won't be walking into an established room." },
-    { q: 'My kid has never done a sport. Is that a problem?', a: 'No experience needed, at any age. Kids train by age (4–6, 7–9, 10–14), so your child starts with kids their own age.' },
+    { q: 'My kid has never done a sport. Is that a problem?', a: 'No experience needed, at any age. Kids train by age (3–6, 7–9, 10–14), so your child starts with kids their own age.' },
     { q: 'I work all day. When could I actually train?', a: adultTimesSentence },
     { q: 'What exactly is a Founding Member?', a: 'Someone who joins before we open: $87 every two weeks with no enrollment fee, instead of $107 plus $47 after the doors open.' },
     { q: "What's the difference between The First 50 and The Founding Class?", a: 'Same $87, same no enrollment fee. The First 50 get a Gracie Barra uniform included. After that, The Founding Class gets 50% off the uniform.' },
@@ -468,7 +468,7 @@ export const form = {
   who: {
     label: "Who's training?",
     options: [
-      { key: 'child' as Who, title: 'My child', hint: 'Ages 4–14' },
+      { key: 'child' as Who, title: 'My child', hint: 'Ages 3–14' },
       { key: 'teen' as Who, title: 'My teen', hint: 'Ages 15–16, adult class' },
       { key: 'me' as Who, title: 'Me', hint: 'Adults · All Levels' },
       { key: 'family' as Who, title: 'The whole family', hint: 'Pick more than one class' },
