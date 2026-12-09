@@ -1,6 +1,6 @@
 // Pré-render da "/" no build (scripts/prerender.mjs). Nada de window aqui.
 import { renderToString } from 'react-dom/server'
-import { Root } from './Root'
+import { ReferralRoot, Root } from './Root'
 import { publishWarnings as warnings, site } from './data/site'
 import { UX } from './lib/ux'
 import client from './nd/client'
@@ -8,6 +8,12 @@ import client from './nd/client'
 export function render(): string {
   return renderToString(<Root />)
 }
+
+/** A /referral, pré-renderizada em dist/referral.html (com o head próprio). */
+export function renderReferral(): string {
+  return renderToString(<ReferralRoot />)
+}
+export { meta as referralMeta } from './referral/data'
 
 /** Data de abertura: vai para um <meta> lido no <head>; passada a data, a oferta some antes da pintura. */
 export const openingISO = site.openingISO

@@ -25,7 +25,7 @@ const serverEntry = path.join(root, 'dist-server', 'entry-server.js')
 const tpl = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
 if (!tpl.includes('<div id="root"></div>')) throw new Error('prerender: <div id="root"></div> não encontrado em dist/index.html')
 
-const { render, openingISO, uxMode, tracking, publishWarnings, ghl } = await import(pathToFileURL(serverEntry).href)
+const { render, renderReferral, referralMeta, openingISO, uxMode, tracking, publishWarnings, ghl } = await import(pathToFileURL(serverEntry).href)
 const appHtml = render()
 const client = uxMode === 'client'
 
@@ -119,9 +119,37 @@ pub('robots.txt', client ? 'User-agent: *\nAllow: /\nDisallow: /memory/\nSitemap
 pub(
   'sitemap.xml',
   client
-    ? `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://gbrowlett.com/</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>\n</urlset>\n`
+    ? `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://gbrowlett.com/</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>\n  <url><loc>https://gbrowlett.com/referral</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>\n</urlset>\n`
     : `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>\n`,
 )
+
+// ── /referral → dist/referral.html (a Vercel reescreve /referral para ele, vercel.json) ──
+// Mesmo template, mesmo tracking e mesmo loader; head próprio (título, descrição, canonical,
+// og), sem os preloads do hero e sem o Natal (que só vale na "/").
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+const swapMeta = (html, re, value) => {
+  if (!re.test(html)) throw new Error(`prerender /referral: não encontrei ${re}`)
+  return html.replace(re, (_m, a, b) => `${a}${esc(value)}${b}`)
+}
+let referral = tpl
+  .replace(entry[0], '')
+  .replace(/\s*<link rel="modulepreload" crossorigin href="[^"]+">/g, '')
+  .replace('<!-- nd:tracking:slot — o pré-render injeta o bloco do kit aqui, só em modo client e só com IDs reais. -->', trackingBlock.trimEnd())
+  .replace(/\s*<!-- nd:natal[\s\S]*?<!-- \/nd:natal -->/, '')
+  .replace('<div id="root"></div>', `<div id="root">${renderReferral()}</div>`)
+  .replace('</body>', `  ${loader}
+  </body>`)
+referral = swapMeta(referral, /(<title>)[^<]*(<\/title>)/, referralMeta.title)
+referral = swapMeta(referral, /(<meta name="description" content=")[^"]*(" \/>)/, referralMeta.description)
+referral = swapMeta(referral, /(<meta property="og:title" content=")[^"]*(" \/>)/, referralMeta.title)
+referral = swapMeta(referral, /(<meta property="og:description" content=")[^"]*(" \/>)/, referralMeta.description)
+referral = swapMeta(referral, /(<meta name="twitter:title" content=")[^"]*(" \/>)/, referralMeta.title)
+referral = swapMeta(referral, /(<meta name="twitter:description" content=")[^"]*(" \/>)/, referralMeta.description)
+referral = referral
+  .replace('<link rel="canonical" href="https://gbrowlett.com/" />', `<link rel="canonical" href="https://gbrowlett.com${referralMeta.path}" />`)
+  .replace('<meta property="og:url" content="https://gbrowlett.com/" />', `<meta property="og:url" content="https://gbrowlett.com${referralMeta.path}" />`)
+if (origin !== FINAL_ORIGIN) referral = referral.replaceAll(`${FINAL_ORIGIN}/`, `${origin}/`)
+if (client) referral = referral.replace('<meta name="robots" content="noindex, nofollow" />', '<meta name="robots" content="index, follow" />')
 
 const write = (name, html) => {
   const file = path.join(dist, name)
@@ -130,6 +158,7 @@ const write = (name, html) => {
   fs.writeFileSync(file + '.gz', zlib.gzipSync(html, { level: 9 }))
 }
 write('index.html', page)
+write('referral.html', referral)
 fs.rmSync(path.join(root, 'dist-server'), { recursive: true, force: true })
 // Publicação: as pendências que saíram da página voltam aqui, como aviso (não trava o build).
 const warnings = [...(publishWarnings ?? []), ...(missingTracking.length ? [`Tracking off: ${missingTracking.join(', ')} empty in src/nd/client.ts (no row in conversoes_tracking yet).`] : [])]
@@ -139,4 +168,5 @@ if (client && warnings.length) {
   warnings.forEach((w, i) => console.warn(`\x1b[33m  ${i + 1}. ${w}\x1b[0m`))
   console.warn(`\x1b[33m${bar}\x1b[0m\n`)
 }
+console.log(`prerender: referral.html ${(referral.length / 1024).toFixed(1)} KB`)
 console.log(`prerender: index.html ${(page.length / 1024).toFixed(1)} KB (raiz ${(appHtml.length / 1024).toFixed(1)} KB) · modo ${client ? 'client' : 'prospect'} · ${origin}`)

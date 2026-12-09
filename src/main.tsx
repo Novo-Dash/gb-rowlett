@@ -1,10 +1,18 @@
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import './styles/index.css'
-import { BookRoot, Root } from './Root'
+import { BookRoot, ReferralRoot, Root } from './Root'
 
 const el = document.getElementById('root')!
 
-if (/^\/book\/?$/.test(window.location.pathname)) {
+if (/^\/referral\/?$/.test(window.location.pathname)) {
+  // /referral: chega pré-renderizada (dist/referral.html) e hidrata. Se por acaso vier o
+  // index.html da "/" (ou o dev, com a raiz vazia), monta do zero.
+  if (el.firstElementChild?.classList.contains('rf')) hydrateRoot(el, <ReferralRoot />)
+  else {
+    el.textContent = ''
+    createRoot(el).render(<ReferralRoot />)
+  }
+} else if (/^\/book\/?$/.test(window.location.pathname)) {
   // /book (a Vercel reescreve para o index.html pré-renderizado da "/"): troca a
   // landing escondida pela página só do formulário, sem hidratar a "/".
   el.textContent = ''

@@ -1,0 +1,479 @@
+/* ════════════════════════════════════════════════════════════════════
+   referral.css · a /referral (src/referral/ReferralPage.tsx).
+   Só tokens de tokens.css (nenhum hex). Mobile first; desktop por min-width.
+   A largura útil é presa em var(--u): no ultrawide a composição de
+   1536 só cresce, não se espalha.
+   ════════════════════════════════════════════════════════════════════ */
+
+.rf {
+  --rf-w: calc(var(--u) * 84);
+  min-height: 100vh;
+}
+.rf-wrap,
+.rf-hero__in,
+.rf-refer__in,
+.rf-rewards__in,
+.rf-final__in {
+  max-width: max(var(--rf-w), 0px);
+}
+@media (min-width: 900px) {
+  .rf-refer__in,
+  .rf-rewards__in {
+    padding-inline: 0;
+    width: calc(100% - 2 * var(--gutter));
+  }
+}
+
+/* ── Topo: o selo da academia + o botão (a página não tem navbar fixa) ── */
+.rf-top__in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: clamp(14px, calc(var(--u) * 1.4), 26px);
+}
+.rf-top__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+}
+.rf-top__brand img {
+  width: clamp(40px, calc(var(--u) * 3.4), 60px);
+  height: auto;
+  border-radius: 50%;
+}
+.rf-top__brand .label {
+  display: none;
+  color: var(--ink);
+}
+.rf-top__cta {
+  --h: 46px;
+  --ic: 36px;
+  --cut: 11px;
+  --icut: 8px;
+  gap: 14px;
+  padding-left: 18px;
+  padding-right: 5px;
+  font-size: 0.9375rem;
+}
+.rf-top__cta .cta__icon svg {
+  width: 16px;
+  height: 16px;
+}
+@media (min-width: 640px) {
+  .rf-top__brand .label {
+    display: block;
+  }
+}
+
+/* ── Hero ── */
+.rf-hero {
+  padding-top: clamp(20px, calc(var(--u) * 3), 56px);
+}
+.rf-hero__in {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.rf-hero__title {
+  max-width: 16ch;
+}
+.rf-hero__lead {
+  max-width: 46ch;
+  margin: clamp(18px, calc(var(--u) * 2), 30px) 0 clamp(24px, calc(var(--u) * 2.6), 40px);
+}
+
+/* a faixa de fotos: corre sozinha, sem máscara de fade nas pontas */
+.rf-strip {
+  margin-top: clamp(44px, calc(var(--u) * 5.4), 96px);
+  overflow: hidden;
+}
+.rf-strip__track {
+  display: flex;
+  gap: clamp(10px, calc(var(--u) * 1), 18px);
+  width: max-content;
+}
+html.motion .rf-strip__track {
+  animation: rf-strip 70s linear infinite;
+}
+@keyframes rf-strip {
+  to {
+    transform: translateX(calc(-50% - clamp(10px, calc(var(--u) * 1), 18px) / 2));
+  }
+}
+.rf-strip__card {
+  flex: none;
+  width: clamp(200px, calc(var(--u) * 17), 330px);
+  aspect-ratio: 3 / 4;
+  border-radius: var(--r);
+  overflow: hidden;
+  background: var(--paper-2);
+}
+.rf-strip__card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ── Passos + formulário ── */
+.rf-refer {
+  padding: clamp(64px, calc(var(--u) * 7.5), 140px) 0;
+  scroll-margin-top: 8px;
+}
+.rf-refer__in {
+  display: grid;
+  gap: clamp(16px, calc(var(--u) * 1.6), 28px);
+}
+@media (min-width: 900px) {
+  .rf-refer__in {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    align-items: stretch;
+  }
+}
+
+/* o card dos passos: o marinho da marca com o pattern por cima */
+.rf-steps {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(26px, calc(var(--u) * 3.2), 56px);
+  border-radius: var(--r);
+  background: var(--navy);
+  color: var(--on-dark);
+  overflow: hidden;
+  box-shadow: 0 40px 80px -48px rgb(var(--navy-rgb) / 0.6);
+}
+.rf-steps::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--pattern);
+  background-size: 220px 220px;
+  filter: invert(1);
+  opacity: 0.55;
+}
+.rf-steps__title {
+  color: var(--paper);
+  font-size: clamp(2.4rem, 9.4vw, 3.4rem);
+}
+.rf-steps__list {
+  display: grid;
+  gap: clamp(18px, calc(var(--u) * 1.8), 28px);
+  margin: clamp(26px, calc(var(--u) * 2.8), 44px) 0;
+}
+.rf-steps__list li {
+  display: grid;
+  grid-template-columns: 2.6ch minmax(0, 1fr);
+  gap: 14px;
+  padding-top: clamp(16px, calc(var(--u) * 1.6), 24px);
+  border-top: 1px solid rgb(var(--paper-rgb) / 0.16);
+}
+.rf-steps__n {
+  font-size: clamp(1.5rem, calc(var(--u) * 2), 2.1rem);
+  line-height: 1;
+  color: var(--red-glow);
+}
+.rf-steps__t {
+  font-weight: 500;
+  font-size: clamp(1.0625rem, calc(var(--u) * 1.2), 1.3rem);
+  line-height: 1.3;
+  color: var(--paper);
+}
+.rf-steps__d {
+  margin-top: 6px;
+  font-size: var(--t-small);
+  line-height: 1.55;
+  color: var(--on-dark-2);
+  text-wrap: pretty;
+}
+/* o maior prêmio, na base do card */
+.rf-steps__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  margin-top: auto;
+  padding: 16px 18px;
+  border-radius: var(--r);
+  background: rgb(var(--paper-rgb) / 0.08);
+}
+.rf-steps__top .label {
+  flex-basis: 100%;
+  color: var(--red-hi);
+}
+.rf-steps__topname {
+  font-size: clamp(1.6rem, calc(var(--u) * 2.2), 2.4rem);
+  color: var(--paper);
+}
+.rf-steps__toppts {
+  margin-left: auto;
+  font-size: 1.125rem;
+  color: var(--red-glow);
+  white-space: nowrap;
+}
+.rf-steps__toppts b {
+  font-size: 1.5em;
+}
+
+/* o formulário: os campos do kit (sublinhado, rótulo em Cn), o botão da página */
+.rf-form {
+  padding: clamp(24px, calc(var(--u) * 3.2), 56px);
+  border-radius: var(--r);
+  background: var(--paper);
+  box-shadow: 0 0 0 1px var(--line), 0 40px 80px -48px rgb(var(--navy-rgb) / 0.45);
+}
+.rf-form__title {
+  font-size: clamp(2.2rem, calc(var(--u) * 3.4), 3.4rem);
+  color: var(--ink);
+}
+.rf-form__intro {
+  margin-top: 10px;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.rf-form__sec {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: clamp(26px, calc(var(--u) * 2.6), 38px) 0 14px;
+  font-family: var(--f-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.rf-form__sec i {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.rf-form__grid {
+  display: grid;
+  gap: 18px 20px;
+}
+@media (min-width: 640px) {
+  .rf-form__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .rf-form__wide {
+    grid-column: 1 / -1;
+  }
+}
+.rf-submit {
+  width: 100%;
+  margin-top: clamp(28px, calc(var(--u) * 2.8), 40px);
+}
+.rf-submit[disabled] {
+  cursor: wait;
+  opacity: 0.75;
+}
+.rf-form__status:not(:empty) {
+  margin-top: 14px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--red-deep);
+}
+.rf-form--done {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 4px;
+  min-height: 420px;
+  text-align: center;
+}
+.rf-done__mark {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 18px;
+  background: linear-gradient(180deg, var(--btn-top), var(--btn-bottom));
+  color: var(--paper);
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+}
+.rf-done__mark svg {
+  width: 30px;
+  height: 30px;
+}
+.rf-form--done .rf-form__intro {
+  max-width: 34ch;
+}
+.rf-another {
+  min-height: 44px;
+  margin-top: 14px;
+  font-family: var(--f-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--red);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+/* ── Prêmios ── */
+.rf-rewards {
+  padding: 0 0 clamp(64px, calc(var(--u) * 7.5), 140px);
+}
+.rf-rewards__head {
+  display: grid;
+  gap: 16px;
+  margin-bottom: clamp(28px, calc(var(--u) * 3.4), 56px);
+}
+.rf-rewards__lead {
+  max-width: 34ch;
+}
+@media (min-width: 900px) {
+  .rf-rewards__head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 40px;
+  }
+}
+
+/* celular: trilho de arrastar, o próximo card espia; desktop: a grade 3 × 3 do banner */
+.rf-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(78%, 340px);
+  gap: 14px;
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 4px var(--gutter) 28px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+}
+.rf-grid::-webkit-scrollbar {
+  display: none;
+}
+@media (min-width: 900px) {
+  .rf-grid {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(36px, calc(var(--u) * 3.4), 60px) clamp(18px, calc(var(--u) * 1.8), 32px);
+    margin-inline: 0;
+    padding: 0;
+    overflow: visible;
+  }
+}
+.rf-rw {
+  scroll-snap-align: start;
+}
+.rf-rw__pic {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--r);
+  overflow: hidden;
+  background: var(--paper-2);
+  box-shadow: 0 30px 60px -40px rgb(var(--navy-rgb) / 0.55);
+}
+.rf-rw__pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.1s var(--ease);
+}
+.rf-rw--top .rf-rw__pic {
+  box-shadow: 0 0 0 3px var(--red), 0 30px 60px -36px rgb(var(--red-rgb) / 0.7);
+}
+.rf-rw__flag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 7px 10px 6px;
+  border-radius: calc(var(--r) - 2px);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+}
+/* o selo de pontos: o vermelho do botão, canto cortado, encavalado na foto (como no banner) */
+.rf-rw__pts {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3em;
+  margin: -24px 0 0 14px;
+  padding: 10px 16px 8px 14px;
+  background: linear-gradient(180deg, var(--btn-top), var(--btn-bottom));
+  color: var(--paper);
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+.rf-rw__pts b {
+  font-size: 1.75em;
+  letter-spacing: -0.01em;
+}
+.rf-rw__name {
+  margin-top: 12px;
+  padding-left: 2px;
+  font-size: clamp(1.6rem, calc(var(--u) * 2.1), 2.35rem);
+  line-height: 0.95;
+  color: var(--ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  .rf-rw:hover .rf-rw__pic img {
+    transform: scale(1.05);
+  }
+}
+html.motion .rf-rw {
+  transform: translateY(26px);
+  opacity: 0;
+  transition: transform 1s var(--ease) calc(var(--i) * 90ms), opacity 0.7s calc(var(--i) * 90ms);
+}
+html.motion .rf-grid[data-in] .rf-rw {
+  transform: none;
+  opacity: 1;
+}
+
+/* ── Regras: o acordeão do FAQ da LP ── */
+.rf-rules {
+  padding-top: 0;
+}
+
+/* ── Chamada final: a noite da página ── */
+.rf-final {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(72px, calc(var(--u) * 8), 150px) 0;
+  background: var(--night);
+  color: var(--on-dark);
+  overflow: hidden;
+}
+.rf-final::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--pattern);
+  background-size: 220px 220px;
+  filter: invert(1);
+  opacity: 0.5;
+}
+.rf-final__in {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.rf-final .h2 {
+  color: var(--paper);
+}
+.rf-final__text {
+  max-width: 40ch;
+  margin: clamp(16px, calc(var(--u) * 1.8), 26px) 0 clamp(26px, calc(var(--u) * 2.8), 42px);
+  color: var(--on-dark-2);
+}

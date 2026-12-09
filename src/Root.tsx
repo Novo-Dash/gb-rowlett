@@ -1,6 +1,7 @@
 import { StrictMode, useEffect } from 'react'
 import App from './App'
 import { BookPage } from './nd/Booking'
+import { ReferralPage } from './referral/ReferralPage'
 
 declare global {
   interface Window {
@@ -37,6 +38,16 @@ export function BookRoot() {
   return (
     <StrictMode>
       <BookPage />
+    </StrictMode>
+  )
+}
+
+/** A rota /referral: o Referral Program (pré-renderizada em dist/referral.html). */
+export function ReferralRoot() {
+  return (
+    <StrictMode>
+      <ReferralPage />
+      <HydrationReplay />
     </StrictMode>
   )
 }
