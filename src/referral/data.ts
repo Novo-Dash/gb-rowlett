@@ -47,15 +47,9 @@ export const strip = {
   photos: [s(1), p('p-lc1'), s(2), p('parents-2'), s(3), p('p-juniors'), s(4), p('parents-1'), s(5), p('p-adults')],
 }
 
-export const steps = {
-  eyebrow: 'Three steps',
-  title: [{ text: 'Refer. They join.' }, { text: 'You earn.', accent: true, br: true }] as LinePart[],
-  items: [
-    { t: 'Send us your friend', d: 'Fill in the form with their name, email and phone. We reach out and invite them to train.' },
-    { t: 'They join the academy', d: 'A referral counts once your friend signs up for a membership and makes the first payment.' },
-    { t: 'Your points add up', d: 'Trade them for GB gear, private classes, a month of tuition and more.' },
-  ],
-  top: { label: 'Top reward', name: 'Apple Watch Ultra 4', pts: 1500 },
+/** A arte impressa (Matheus Muniz, 09/12/2026), ao lado do formulário. */
+export const banner = {
+  alt: 'Gracie Barra Rowlett Referral Program banner. Rewards: GB T-shirt 100 points, GB Hoodie 200, 1 private class 300, GB1 gi 400, 1 month of tuition 500, 3 private classes 700, Adidas gear bundle 800, 5 private classes 1000 and Apple Watch Ultra 4 1500, the top reward.',
 }
 
 export const form = {

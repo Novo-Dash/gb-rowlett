@@ -30,7 +30,7 @@ import { trackCall, trackDirections, trackEmail, trackViewContent } from '@/trac
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { Lines } from '@/components/ui/Lines'
 import { Arrow, ArrowDown, LogoOutline, Mail, Phone, Route } from '@/components/ui/Icons'
-import { final, form, hero, meta, rewards, rules, steps, strip, top, type Reward } from './data'
+import { banner, final, form, hero, meta, rewards, rules, strip, top, type Reward } from './data'
 // depois do index.css no bundle: vence .d / .h2 / .lead / .label de mesma especificidade
 import '@/styles/referral.css'
 
@@ -359,34 +359,23 @@ export function ReferralPage() {
           <p className="sr-only">{strip.alt}</p>
         </section>
 
-        {/* ── PASSOS + FORMULÁRIO ── */}
+        {/* ── FORMULÁRIO + BANNER (a arte do Matheus Muniz) ── */}
         <section id="refer" className="rf-refer" aria-label={form.title}>
           <div className="shell rf-refer__in">
-            <div className="rf-steps on-dark">
-              <Eyebrow tone="light">{steps.eyebrow}</Eyebrow>
-              <Lines className="d h2 rf-steps__title" parts={steps.title} />
-              <ol className="rf-steps__list">
-                {steps.items.map((s, i) => (
-                  <li key={s.t}>
-                    <span className="d rf-steps__n" aria-hidden="true">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                    <div>
-                      <p className="rf-steps__t">{s.t}</p>
-                      <p className="rf-steps__d">{s.d}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-              <p className="rf-steps__top">
-                <span className="label">{steps.top.label}</span>
-                <span className="d rf-steps__topname">{steps.top.name}</span>
-                <span className="d rf-steps__toppts">
-                  <b className="tnum">{steps.top.pts}</b> {rewards.unit}
-                </span>
-              </p>
-            </div>
             <ReferralForm />
+            <figure className="rf-banner">
+              <img
+                src="/img/referral/banner-1000.webp"
+                srcSet="/img/referral/banner-640.webp 640w, /img/referral/banner-1000.webp 1000w, /img/referral/banner-1400.webp 1400w"
+                sizes="(min-width: 900px) calc(var(--rf-w) * 0.44), 92vw"
+                alt={banner.alt}
+                width={1400}
+                height={1980}
+                loading="lazy"
+                decoding="async"
+                draggable={false}
+              />
+            </figure>
           </div>
         </section>
 

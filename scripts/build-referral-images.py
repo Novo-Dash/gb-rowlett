@@ -129,3 +129,9 @@ for i, (src, focus) in enumerate([
     ("IMG_0213.HEIC", (0.5, 0.55)),
 ], 1):
     save(f"s-{i}", crop(load(D / src), (3, 4), focus), STRIP_W, q=74)
+
+# ── Banner da seção 2 (a arte do Matheus Muniz, A4 em pé; o PNG fica em brand/) ──
+banner = Image.open(B / "referral" / "banner-referral.png").convert("RGB")
+for w in (640, 1000, 1400):
+    banner.resize((w, round(banner.height * w / banner.width)), Image.LANCZOS).save(
+        OUT / f"banner-{w}.webp", "WEBP", quality=84, method=6)
