@@ -2570,34 +2570,6 @@ html.motion .ready__cols .rise {
 .open__title {
   color: var(--paper);
 }
-.odometer {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
-  width: 100%;
-  max-width: 760px;
-}
-.odometer__unit {
-  display: grid;
-  justify-items: center;
-  gap: 8px;
-  padding: 16px 4px 14px;
-  border: 1px solid rgb(var(--paper-rgb) / 0.18);
-  border-radius: var(--r);
-  background: rgb(0 0 0 / 0.5);
-}
-.odometer__n {
-  font-style: italic;
-  font-size: clamp(2.2rem, 10vw, 5.4rem);
-  line-height: 1;
-  color: var(--paper);
-}
-.odometer__l {
-  color: var(--on-dark-2);
-}
-.open__prov {
-  margin-top: -12px;
-}
 .open__register {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2640,9 +2612,6 @@ html.motion .ready__cols .rise {
   }
   .open__reg:nth-child(-n + 2) {
     border-bottom: 0;
-  }
-  .odometer {
-    gap: 12px;
   }
 }
 

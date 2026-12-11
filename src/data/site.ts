@@ -30,10 +30,11 @@ export const site = {
   url: 'https://gbrowlett.com',
   /** [CONFIRMAR] @gbrowlett existe? null = pendência, nunca ícone vazio. (§20 #15) */
   socials: { instagram: 'https://www.instagram.com/gbrowlett/' as string | null, facebook: null as string | null },
-  /** Abertura: 7 de dezembro de 2026, 9h (Chicago). Liga o contador, o carimbo de dias
-      na oferta e o desligamento automático da oferta depois da data (prerender). (§20 #1) */
-  openingISO: '2026-12-07T09:00:00-06:00' as string | null,
-  openingLabel: 'December 7' as string | null,
+  /** Abertura: SEM DATA. A de 7 dez 2026 caiu (a vistoria atrasou; ClickUp 17twvjxa9gx,
+      11 dez 2026). Com data de novo, ela liga o carimbo de dias na oferta e o <meta
+      opening-at> do prerender; a seção de abertura não tem mais contador. (§20 #1) */
+  openingISO: null as string | null,
+  openingLabel: null as string | null,
   /** [CONFIRMAR] primeira aula. (§20 #1) */
   firstClassesLabel: null as string | null,
   /** O filme do hero: o b-roll da obra existe (IMG_1600/1601.MOV em Obras GB) mas
@@ -395,17 +396,13 @@ export const reserve = {
 
 /* ── X · Abertura (contador) ───────────────────────────────────────── */
 export const opening = {
-  eyebrow: 'Opening day',
-  title: [{ text: 'The doors open in' }],
-  units: ['days', 'hours', 'min', 'sec'] as const,
-  /** Reserva do contador quando site.openingISO for null (foi o provisório de 30 dias até 8 nov 2026);
-      com a data real em site.openingISO, a seção usa a real. Mantido igual à abertura. */
-  countdownISO: '2026-12-07T09:00:00-06:00',
-  countdownPending: 'Provisional 30-day countdown · confirm the real opening date',
+  /* Sem data e sem contador (a data da abertura está em aberto, 11 dez 2026). */
+  eyebrow: 'Opening soon',
+  title: [{ text: 'The doors open soon.' }],
   register: [
     { term: 'Address', value: '3503 Rowlett Rd, Bldg K, Suite 302' },
-    { term: 'First classes', value: null as string | null, pending: 'First classes date' },
-    { term: 'Programs', value: 'Kids 4–14 · Teens · Adults' },
+    { term: 'Opening date', value: 'Coming soon' },
+    { term: 'Programs', value: 'Kids 3–14 · Teens · Adults' },
     { term: 'Founding rate', value: '$87 / 2 weeks' },
   ],
   photoAlt: 'The Gracie Barra Rowlett storefront with the sign installed, under a grey sky',

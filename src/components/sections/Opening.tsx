@@ -1,26 +1,20 @@
 /* ════════════════════════════════════════════════════════════════════
-   [X] Abertura — o contador, na ÚNICA banda escura do corpo (--night),
-   com a fachada a 30% ao fundo. "The doors open in" em red-glow com
-   duplicado, o odômetro de dias/horas/min/seg (rolos de dígito, HTML já
-   nasce no valor, largura reservada) e o registro em <dl> de 4 colunas.
-   Fundo e véu em preto. Sem data confirmada, o odômetro conta até a data
-   PROVISÓRIA de 30 dias (opening.countdownISO), com a pendência embaixo.
+   [X] Abertura — na ÚNICA banda escura do corpo (--night), com a fachada
+   a 30% ao fundo. "The doors open soon." em red-glow com duplicado e o
+   registro em <dl> de 4 colunas ("Opening date: Coming soon"). Fundo e véu em preto.
+   Sem contador: a data da abertura está em aberto (a vistoria atrasou,
+   ClickUp 17twvjxa9gx, 11 dez 2026). O contador de dias/horas saiu junto
+   com a data; com data confirmada de novo, ele volta pelo git (Odo +
+   useCountdown seguem no projeto).
    ════════════════════════════════════════════════════════════════════ */
 
-import { opening, site } from '@/data/site'
-import { useCountdown } from '@/hooks/useCountdown'
+import { opening } from '@/data/site'
 import { Cta } from '../ui/Cta'
 import { Eyebrow } from '../ui/Eyebrow'
 import { Lines } from '../ui/Lines'
-import { Odo } from '../ui/Odo'
-import { Pending } from '../ui/Pending'
 import { Pic } from '../ui/Pic'
 
 export function Opening() {
-  const iso = site.openingISO ?? opening.countdownISO
-  const t = useCountdown(iso)
-  const values = t ? [t.days, t.hours, t.minutes, t.seconds] : null
-
   return (
     <section id="opening" className="open on-dark" aria-labelledby="opening-title">
       <div className="open__bg" aria-hidden="true">
@@ -33,27 +27,11 @@ export function Opening() {
           <Lines id="opening-title" className="d h2 open__title" parts={[{ text: opening.title[0].text, accent: true }]} />
         </div>
 
-        <div className="odometer" role="timer" aria-live="off" aria-label={`${opening.title[0].text} ${t ? `${t.days} days ${t.hours} hours ${t.minutes} minutes` : ''}`}>
-          {opening.units.map((u, i) => (
-            <div key={u} className="odometer__unit">
-              <span className="odometer__n d">
-                <Odo value={values ? values[i] : 0} pad={2} live />
-              </span>
-              <span className="odometer__l label">{u}</span>
-            </div>
-          ))}
-        </div>
-        {site.openingISO ? null : (
-          <p className="open__prov">
-            <Pending tone="red">{opening.countdownPending}</Pending>
-          </p>
-        )}
-
         <dl className="open__register">
           {opening.register.map((r) => (
             <div key={r.term} className="open__reg">
               <dt className="label">{r.term}</dt>
-              <dd className="d">{r.value ?? <Pending>{r.pending}</Pending>}</dd>
+              <dd className="d">{r.value}</dd>
             </div>
           ))}
         </dl>
