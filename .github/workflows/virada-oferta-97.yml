@@ -1,0 +1,61 @@
+# Virada da oferta da LP (ClickUp 17twvjxa9gx): na segunda 14/12/2026 a
+# Founding de $87 sai e entra a oferta de abertura de $97. A versao nova
+# esta pronta no ramo offer-97; este workflow leva o offer-97 para o master
+# (o ramo que a Vercel publica) a 00:00 de segunda no horario do Rowlett.
+#
+# 06:00 UTC = 00:00 CST (Rowlett, TX). O GitHub pode atrasar o agendado
+# alguns minutos; a Vercel leva mais uns minutos para publicar.
+#
+# Teste sem publicar: Actions > este workflow > Run workflow (dry_run ligado).
+# Depois da virada, apagar este arquivo e o ramo offer-97.
+
+name: Virada da oferta $97 (14/12)
+
+on:
+  schedule:
+    - cron: '0 6 14 12 *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'So testar (nao publica)'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: virada-oferta-97
+
+jobs:
+  virada:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+
+      - name: Levar o offer-97 para o master
+        env:
+          DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          git fetch origin offer-97
+          if git merge-base --is-ancestor origin/offer-97 HEAD; then
+            echo "O master ja tem a oferta de \$97. Nada a fazer."
+            exit 0
+          fi
+          # Fast-forward: o master passa a apontar para o mesmo commit do offer-97.
+          # Se alguem mexeu no master depois, faz um merge normal (falha se houver conflito).
+          if ! git merge --ff-only origin/offer-97; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git merge --no-edit origin/offer-97 -m "merge: oferta de \$97 (virada agendada de 14/12)"
+          fi
+          git log --oneline -3
+          if [ "$DRY" = "true" ]; then
+            git push --dry-run origin HEAD:master
+            echo "dry run: nada publicado"
+          else
+            git push origin HEAD:master
+          fi
