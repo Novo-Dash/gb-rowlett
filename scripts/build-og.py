@@ -30,7 +30,7 @@ small = ImageFont.truetype(str(FONT), 34)
 d.text((72, 196), "OPENING SOON · ROWLETT, TX", font=small, fill=(255, 92, 95))
 f = ImageFont.truetype(str(FONT), 88)
 y = 246
-for t in ["A NEW GRACIE BARRA", "IS COMING TO ROWLETT.", "FOUNDING MEMBERS: $87 / 2 WEEKS."]:
+for t in ["A NEW GRACIE BARRA", "IS COMING TO ROWLETT.", "OPENING OFFER: $97 / 2 WEEKS."]:
     d.text((72, y), t, font=f, fill=PAPER)
     y += 92
 # o selo redondo da academia (o mesmo da navbar e do rodapé)

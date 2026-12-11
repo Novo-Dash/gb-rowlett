@@ -52,53 +52,48 @@ export const site = {
 
 /* ── A oferta ──────────────────────────────────────────────────────── */
 export const pricing = {
-  founding: { amount: 87, period: 'every two weeks', enrollment: 0 },
+  /** A oferta de 14 dez 2026 (ClickUp 17twvjxa9gx): $97 a cada duas semanas, 40% off no
+      uniforme e sem registration fee. Substitui a Founding de $87 (First 50 / Founding Class). */
+  offer: { amount: 97, period: 'every two weeks', registration: 0, uniformOff: 40 },
+  /** Preço cheio informado em out 2026. Não aparece mais na página: não sabemos se segue
+      valendo junto com a oferta de $97. */
   standard: { amount: 107, period: 'every two weeks', enrollment: 47, uniform: 199 },
   adultsAccess: 'unlimited',
   kidsAccess: 'unlimited',
   /** [CONFIRMAR] preço da família, com número. (§20 #7) */
   family: null as string | null,
-  /** [CONFIRMAR] o $87 vale enquanto o membro treinar? (§20 #4) */
+  /** [CONFIRMAR] o $97 vale enquanto o membro treinar? (§20 #4) */
   permanent: null as boolean | null,
   /** [CONFIRMAR] cobrança no pré-cadastro. Assumido: nada cobrado hoje. (§20 #5) */
   chargedToday: null as boolean | null,
 }
 
 export type Tier = {
-  id: 'first-50' | 'founding-class'
-  order: 'I' | 'II'
+  /** Vai para o lead (tier e tag tier-<id>) e para o Clarity. */
+  id: 'opening-offer'
+  order: 'I'
   label: string
-  /** null = o cliente ainda não deu o limite. */
+  /** null = sem limite de vagas (a oferta de $97 não tem contador). */
   seats: number | null
-  /** O único número que o cliente atualiza na mão. null = [CONFIRMAR]. */
   claimed: number | null
-  /** O perk DESTA faixa (o perk decresce, o preço não). */
   perk: { title: string; short: string; big?: string; bigSub?: string }
+  /** Os benefícios no painel do formulário. */
   perks: string[]
-  /** Como a faixa se apresenta quando está aberta / travada. */
   note: string
 }
 
+/* Desde 14 dez 2026 é UMA oferta, sem grupos: saem The First 50 (uniforme incluído,
+   38 de 50) e The Founding Class (50% off), os dois a $87. */
 export const tiers: Tier[] = [
   {
-    id: 'first-50',
+    id: 'opening-offer',
     order: 'I',
-    label: 'The First 50',
-    seats: 50,
-    claimed: 38, // vagas já tomadas (Adryan, 9 nov 2026: 38 memberships fechadas); atualizar à mão conforme entram
-    perk: { title: 'Gracie Barra uniform included', short: 'Uniform included' },
-    perks: ['$87 every two weeks', '$0 enrollment fee (save $47)', 'Gracie Barra uniform included ($199 value)'],
-    note: 'The first fifty people to join before the doors open.',
-  },
-  {
-    id: 'founding-class',
-    order: 'II',
-    label: 'The Founding Class',
-    seats: null, // [CONFIRMAR] limite de vagas (§20 #3)
-    claimed: 0,
-    perk: { title: '50% off the Gracie Barra uniform', short: '50% off uniform', big: '50% off', bigSub: 'the Gracie Barra uniform' },
-    perks: ['$87 every two weeks', 'No enrollment fee', '50% off the Gracie Barra uniform'],
-    note: 'Opens when The First 50 is full.',
+    label: 'Opening offer',
+    seats: null,
+    claimed: null,
+    perk: { title: '40% off the Gracie Barra uniform', short: '40% off uniform', big: '40% off', bigSub: 'the Gracie Barra uniform' },
+    perks: ['$97 every two weeks', 'No registration fee', '40% off the Gracie Barra uniform'],
+    note: 'Adults and kids train unlimited.',
   },
 ]
 
@@ -122,8 +117,8 @@ export const hero = {
   ],
   lead: 'Kids from 3, teens and adults. No experience needed. The official Gracie Barra curriculum, led by Andre Carepa, 27 years in jiu-jitsu.',
   /** A oferta em destaque no hero (pedido do João Vitor: "a oferta está muito pequena"). */
-  offer: { label: 'Founding Members', price: '$87', per: 'every two weeks', perks: ['No enrollment fee', 'Uniform included'] },
-  cta: 'Claim my Founding Member spot',
+  offer: { label: 'Opening Offer', price: '$97', per: 'every two weeks', perks: ['No registration fee', '40% off uniform'] },
+  cta: 'Claim my spot',
   /** Cena 2: a frase da oferta. `w` = largura em em (AdihausDIN Cn Bold Italic,
       scripts/fit-lines.py). As duas linhas grandes usam a mesma largura (a da mais
       longa, "Pay less than everyone" = 8.094em), então saem no mesmo corpo; a
@@ -135,7 +130,7 @@ export const hero = {
       { text: 'Pay less than everyone', w: 8.094, big: true },
       { text: 'who joins after.', w: 8.094, big: true, accent: true },
     ],
-    cta: 'Explore the founding offer',
+    cta: 'See the opening offer',
   },
   /** O alt descreve a FOTO: é o Andre num tatame Gracie Barra, não a Rowlett. [CONFIRMAR autorização] */
   posterAlt: 'Andre Carepa in a white gi drilling a technique with a student on a blue Gracie Barra mat',
@@ -144,43 +139,36 @@ export const hero = {
 
 /* ── Letreiro em X ─────────────────────────────────────────────────── */
 export const marquee = {
-  red: ['Founding rate before we open', 'No enrollment fee', 'Kids from 3', '18 classes a week'],
+  red: ['$97 every two weeks', 'No registration fee', '40% off uniform', 'Kids from 3', '18 classes a week'],
   navy: ['Rowlett, TX', 'Gracie Barra', 'No experience needed', 'Opening soon'],
 }
 
 /* ── II · Oferta de fundação ───────────────────────────────────────── */
 export const offer = {
-  /* Copy do cliente (20 out 2026), sem travessões. Três alavancas: exclusividade
-     (só para membros fundadores), valor percebido (uniforme de $199 + matrícula de $47
-     eliminada) e contraste (o que custa depois da abertura, já somado). */
-  eyebrow: 'Founding members only',
-  title: [{ text: 'The first 50 spots.' }],
-  body: 'Join before the doors open and lock in the founding member rate. Adults and kids train unlimited.',
-  passLabel: 'Founding Member pass: The First 50 and The Founding Class',
+  /* A oferta de 14 dez 2026 (ClickUp 17twvjxa9gx): $97 a cada duas semanas, 40% off no
+     uniforme, sem registration fee. Um ingresso com canhoto: a metade I é o preço, a II é
+     o cupom do uniforme (nítido, sem cadeado: não existe mais grupo "travado"). */
+  eyebrow: 'The offer',
+  title: [{ text: 'The opening offer.' }],
+  body: 'Start with the opening group in Rowlett. Adults and kids train unlimited.',
+  passLabel: 'Opening offer: $97 every two weeks and 40% off the Gracie Barra uniform',
   openPill: 'Open now',
-  lockedPill: 'Opens next',
-  seatsLabel: (n: number) => `${n} seats`,
-  claimedLabel: (c: number, s: number) => `${c} of ${s} claimed`,
-  leftLabel: (n: number) => `${n} spots remaining`,
-  seatsIntro: 'Only 50 founding member spots available',
-  claimedPending: 'First 50 spots already taken: number to confirm',
-  ticketCta: 'Claim your founding member spot',
-  /** O canhoto II: o preço é o mesmo; o que muda é o perk. */
-  lockedSamePrice: 'Same $87 every two weeks · No enrollment fee',
-  comingSoon: 'Coming soon',
-  priceLine: '$87',
+  stubPill: 'Included',
+  stubLabel: 'Uniform',
+  ticketCta: 'Claim my spot',
+  priceLine: '$97',
   pricePer: 'every two weeks',
-  rateLine: 'Lock in our founding member rate',
-  enrollmentLine: 'No enrollment fee',
+  rateLine: 'Join before the doors open',
   /** Cada benefício com o valor ao lado: o visitante não precisa fazer conta. */
   value: [
-    { text: 'Gracie Barra uniform included', tag: '$199 value' },
-    { text: '$0 enrollment fee', tag: 'Save $47' },
-    { text: 'Special founding member pricing', tag: null },
+    { text: '$0 registration fee', tag: 'Save $47' },
+    { text: '40% off the Gracie Barra uniform', tag: '$199 value' },
+    { text: 'Unlimited classes, adults and kids', tag: null },
   ] as Array<{ text: string; tag: string | null }>,
-  valueTotal: { label: 'Get', amount: '$246', rest: 'in upfront value' },
-  compare: { label: 'After opening', standard: '$107', per: 'every two weeks', plus: '+ $47 enrollment fee + $199 uniform' },
-  fine: 'Founding member offer available for a limited number of spots.',
+  /** O canhoto: o cupom do uniforme. */
+  stub: { big: '40% off', bigSub: 'the Gracie Barra uniform', line: 'No registration fee', perk: '$97 every two weeks' },
+  stubNote: 'Your uniform discount comes with the opening offer.',
+  fine: 'Opening offer for new members.',
   stamp: { ring: 'Doors open in · ', label: 'days', sr: 'days to opening' },
 }
 
@@ -259,7 +247,7 @@ export const programs = {
 export const build = {
   eyebrow: 'Behind the doors',
   title: [{ text: 'The academy is new.' }, { text: "That's your advantage.", br: true }],
-  body: "No established cliques, no corner of the mat that's already taken. You walk in with the rest of the founding group, and you help set the tone of the room.",
+  body: "No established cliques, no corner of the mat that's already taken. You walk in with the rest of the first group, and you help set the tone of the room.",
   /** [CONFIRMAR] etapa atual da obra. null = <Pending>. */
   phase: null as string | null,
   phasePending: 'Current stage of the build',
@@ -283,7 +271,7 @@ export const build = {
   rowsLabel: { latest: 'The build now: painting', earlier: 'The build earlier: sign, walls and drywall' },
   /** As razões de "why us", só o título (tópicos). */
   plates: ['Beginners are the plan, not the exception.', 'One trip for the whole family.'],
-  cta: 'Claim my Founding Member spot',
+  cta: 'Claim my spot',
 }
 
 /* ── V · Horários (texto, nunca imagem) ────────────────────────────── */
@@ -385,13 +373,13 @@ export const reserve = {
     {
       n: '03',
       title: 'Doors open.',
-      body: 'You start with the founding group. You get the address, what to wear, what to bring and what class looks like, in writing.',
+      body: 'You start with the first group. You get the address, what to wear, what to bring and what class looks like, in writing.',
     },
   ],
   meter: 'steps',
   /** O selo de cada card conforme a rolagem: feito, agora, depois. */
   status: { done: 'Done', now: 'Now', next: 'Next' },
-  cta: 'Claim my Founding Member spot',
+  cta: 'Claim my spot',
 }
 
 /* ── X · Abertura (contador) ───────────────────────────────────────── */
@@ -403,10 +391,10 @@ export const opening = {
     { term: 'Address', value: '3503 Rowlett Rd, Bldg K, Suite 302' },
     { term: 'Opening date', value: 'Coming soon' },
     { term: 'Programs', value: 'Kids 3–14 · Teens · Adults' },
-    { term: 'Founding rate', value: '$87 / 2 weeks' },
+    { term: 'Opening offer', value: '$97 / 2 weeks' },
   ],
   photoAlt: 'The Gracie Barra Rowlett storefront with the sign installed, under a grey sky',
-  cta: 'Claim my Founding Member spot',
+  cta: 'Claim my spot',
 }
 
 /* ── XI · Perguntas ────────────────────────────────────────────────── */
@@ -423,15 +411,14 @@ export const faq = {
     { q: "I've never trained. Will I be the worst person in the room?", a: "Everyone on that mat was new once. Classes start from zero, and since the academy is new, you won't be walking into an established room." },
     { q: 'My kid has never done a sport. Is that a problem?', a: 'No experience needed, at any age. Kids train by age (3–6, 7–9, 10–14), so your child starts with kids their own age.' },
     { q: 'I work all day. When could I actually train?', a: adultTimesSentence },
-    { q: 'What exactly is a Founding Member?', a: 'Someone who joins before we open: $87 every two weeks with no enrollment fee, instead of $107 plus $47 after the doors open.' },
-    { q: "What's the difference between The First 50 and The Founding Class?", a: 'Same $87, same no enrollment fee. The First 50 get a Gracie Barra uniform included. After that, The Founding Class gets 50% off the uniform.' },
+    { q: "What's the opening offer?", a: '$97 every two weeks with no registration fee and 40% off the Gracie Barra uniform. Adults and kids train unlimited.' },
     { q: 'Am I locked into a contract? What if I need to pause?', a: null, pending: 'Contract, cancellation notice, pause rule (§20 #6)' },
-    { q: 'Am I charged when I pre-register? When do you open?', a: "We're opening soon in Rowlett, and Founding Members hear the date first.", pending: 'Is anything charged at pre-registration? (§20 #5)' },
+    { q: 'Am I charged when I pre-register? When do you open?', a: "We're opening soon in Rowlett, and everyone who pre-registers hears the date first.", pending: 'Is anything charged at pre-registration? (§20 #5)' },
     { q: "My teen is 15. Kids' class or adults'?", a: '15- and 16-year-olds train in the adult class, learning the same curriculum.', pending: 'Sparring pairing rule for teens (§20 #12)' },
     { q: "Do you have a women's class?", a: "Not at launch, but it's in our plans. Women are welcome in Adults All Levels.", pending: 'Andre approves this answer (§20 #13)' },
     { q: 'How much does a family pay?', a: null, pending: 'Family price, with the number (§20 #7)' },
   ] satisfies FaqItem[],
-  cta: 'Claim my Founding Member spot',
+  cta: 'Claim my spot',
 }
 
 /* ── Mapa + Footer ─────────────────────────────────────────────────── */
@@ -441,7 +428,7 @@ export const footer = {
   visitLabel: 'Where we are',
   programsLabel: 'Classes',
   links: [
-    { label: 'The founding offer', href: '#offer' },
+    { label: 'The opening offer', href: '#offer' },
     { label: 'Classes', href: '#programs' },
     { label: 'Schedule', href: '#schedule' },
     { label: 'Questions', href: '#faq' },
@@ -499,7 +486,7 @@ export const form = {
   microPending: 'Charge at pre-registration (§20 #5) · confirmation channel (§20 #9)',
   consentPending: 'Consent text (§20 #23)',
   success: {
-    title: "You're on the Founding list.",
+    title: "You're on the list.",
     body: "We'll confirm your spot",
     channelPending: 'Confirmation channel and timing (§20 #9)',
     done: 'Done',
@@ -541,8 +528,8 @@ export const form = {
    Resolveu um item? Tire daqui.
    ════════════════════════════════════════════════════════════════════ */
 export const publishWarnings: string[] = [
-  'Founding Class seat limit (tiers: seats).',
-  'Does the $87 hold for as long as the member keeps training? (pricing.permanent)',
+  'Does the $97 hold for as long as the member keeps training? (pricing.permanent)',
+  'Opening offer: does it end on a date or after a number of spots? The page does not say.',
   'Step 2 of "How to reserve": how soon the confirmation text goes out.',
   'For parents: where parents stay during class.',
   'For parents: kids photo authorization for the card photos. Card 2 shows another academy sign (Austin Land Village, TX).',

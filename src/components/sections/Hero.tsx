@@ -121,7 +121,7 @@ export function Hero() {
           </div>
           {/* o título com o SELO azul batido no canto de cima à direita (gramática do
               carimbo da Collective, com o nosso selo): disco cheio azul GB, anel
-              "Founding Members" girando, $87 no centro */}
+              "Opening Offer" girando, $97 no centro */}
           <div className="hero__titlebox">
             <Lines as="h1" id="hero-title" onLoad className="d h1 hero__title" parts={hero.title} />
             <p className="hero__seal">

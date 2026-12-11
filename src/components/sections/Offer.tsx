@@ -1,36 +1,35 @@
 /* ════════════════════════════════════════════════════════════════════
-   [II] A oferta de fundação — UM ingresso na largura da seção, com os
-   dois grupos dentro dele (decisões do Adryan, 9 out 2026: são só dois
-   grupos, então é um ingresso só; e o canhoto não borra, porque o preço
-   é o mesmo — o que muda entre os grupos é o PERK).
+   [II] A oferta — UM ingresso na largura da seção, com o canhoto.
+   Desde 14 dez 2026 (ClickUp 17twvjxa9gx) é a oferta de abertura de $97:
+   não existem mais os grupos The First 50 / The Founding Class, nem o
+   contador de vagas, nem o carimbo de dias (a data da abertura está em
+   aberto).
 
-     ┌─ I · The First 50 · Open now ──────┐┆┌─ II · The Founding Class ─┐
-     │ [card vermelho: $87, no enrollment, ┆│ [50% OFF                   │
-     │  uniforme incluído, vagas, botão]   ┆│  the Gracie Barra uniform  │
-     │                                     ┆│  Same $87 · no enrollment] │
-     │ After opening: $87 → $107 + $47     ┆│ Opens when the First 50…   │
+     ┌─ I · Opening offer · Open now ─────┐┆┌─ Included ─────────────────┐
+     │ [card vermelho: $97, sem taxa,      ┆│ [40% OFF                   │
+     │  40% off no uniforme, botão]        ┆│  the Gracie Barra uniform  │
+     │                                     ┆│  No registration fee]      │
+     │ Opening offer for new members.      ┆│ Your uniform discount…     │
      └─────────────────────────────────────┘┆└────────────────────────────┘
                                    (picote com os dois furos)
 
    O corpo é marinho; a metade I leva o card vermelho (degradê do botão)
-   com o botão BRANCO de seta vermelha; a metade II é o canhoto: o MESMO
-   quadrado do card I, em marinho um degrau mais claro, com o conteúdo
-   borrado e "Coming soon" + cadeado no centro (pedido do Adryan). O carimbo de dias
-   até a abertura morde o canto do card I quando a data existir; sem data,
-   vira pendência no pé. No celular as metades empilham e o picote fica
-   horizontal.
+   com o botão BRANCO de seta vermelha; a metade II é o canhoto: o cupom do
+   uniforme, no mesmo quadrado do card I em marinho um degrau mais claro,
+   NÍTIDO (antes era o grupo borrado com cadeado). O carimbo de dias volta
+   sozinho se site.openingISO ganhar data. No celular as metades empilham e
+   o picote fica horizontal.
    ════════════════════════════════════════════════════════════════════ */
 
 import { useRef } from 'react'
-import { offer, openTier, site, spotsLeft, tiers, type Tier } from '@/data/site'
+import { offer, openTier, site, type Tier } from '@/data/site'
 import { useDaysLeft } from '@/hooks/useCountdown'
 import { useInView } from '@/motion/inview'
 import { trackViewContent } from '@/track'
 import { Cta } from '../ui/Cta'
 import { Eyebrow } from '../ui/Eyebrow'
-import { Lock, Tri, Check } from '../ui/Icons'
+import { Tri, Check } from '../ui/Icons'
 import { Lines } from '../ui/Lines'
-import { Pending } from '../ui/Pending'
 import { Stamp } from '../ui/Stamp'
 
 export function Offer() {
@@ -39,8 +38,6 @@ export function Offer() {
   useInView(root, () => trackViewContent('offer'))
   useInView(pass)
   const days = useDaysLeft(site.openingISO)
-  const open = tiers.find((t) => t.id === openTier.id)!
-  const next = tiers.find((t) => t.id !== openTier.id)!
 
   return (
     <section ref={root} id="offer" className="offer" aria-labelledby="offer-title">
@@ -56,21 +53,29 @@ export function Offer() {
         </div>
 
         <div ref={pass} className="pass on-dark" role="group" aria-label={offer.passLabel}>
-          <OpenHalf tier={open} days={days} />
+          <OpenHalf tier={openTier} days={days} />
           <span className="pass__perf" aria-hidden="true" />
-          <NextHalf tier={next} />
+          <StubHalf />
         </div>
       </div>
     </section>
   )
 }
 
-function HalfHead({ tier, pill, tone }: { tier: Tier; pill: string; tone: 'open' | 'next' }) {
+function HalfHead({ tier, pill, tone }: { tier?: Tier; pill: string; tone: 'open' | 'next' }) {
   return (
     <p className="pass__head">
       <span className="pass__order label">
         <Tri />
-        <span className="tnum">{tier.order}</span> · {tier.label}
+        {tier ? (
+          <>
+            <span className="tnum">{tier.order}</span> · {tier.label}
+          </>
+        ) : (
+          <>
+            <span className="tnum">II</span> · {offer.stubLabel}
+          </>
+        )}
       </span>
       <span className={`pass__pill pass__pill--${tone} label`}>
         {tone === 'open' ? <i aria-hidden="true" /> : null}
@@ -81,8 +86,6 @@ function HalfHead({ tier, pill, tone }: { tier: Tier; pill: string; tone: 'open'
 }
 
 function OpenHalf({ tier, days }: { tier: Tier; days: number | null }) {
-  const left = spotsLeft(tier)
-  const pct = tier.seats && tier.claimed !== null ? tier.claimed / tier.seats : 0
   return (
     <div className="pass__half pass__half--open">
       <HalfHead tier={tier} pill={offer.openPill} tone="open" />
@@ -92,7 +95,7 @@ function OpenHalf({ tier, days }: { tier: Tier; days: number | null }) {
           <span className="tk__per">{offer.pricePer}</span>
         </p>
         <p className="tk__rate d">{offer.rateLine}</p>
-        {/* o valor de cada benefício ao lado, e o total como numa nota: sem conta de cabeça */}
+        {/* o valor de cada benefício ao lado: sem conta de cabeça */}
         <ul className="tk__value">
           {offer.value.map((v) => (
             <li key={v.text}>
@@ -104,30 +107,6 @@ function OpenHalf({ tier, days }: { tier: Tier; days: number | null }) {
             </li>
           ))}
         </ul>
-        <p className="tk__total">
-          <span className="label">{offer.valueTotal.label}</span>
-          <b className="d">{offer.valueTotal.amount}</b>
-          <span className="d">{offer.valueTotal.rest}</span>
-        </p>
-        <div className="tk__seats">
-          <p className="tk__seatintro">{offer.seatsIntro}</p>
-          <div className="tk__seatrow label">
-            {tier.seats !== null && tier.claimed !== null ? (
-              <>
-                <span>{offer.claimedLabel(tier.claimed, tier.seats)}</span>
-                <span>{offer.leftLabel(left ?? 0)}</span>
-              </>
-            ) : (
-              <>
-                <span>{tier.seats !== null ? offer.seatsLabel(tier.seats) : null}</span>
-                <Pending>{offer.claimedPending}</Pending>
-              </>
-            )}
-          </div>
-          <div className="tk__bar" aria-hidden="true">
-            <span style={{ ['--pct' as string]: pct }} />
-          </div>
-        </div>
         <div className="tk__cta">
           <Cta origin="ticket" size="block" className="cta--inverse">
             {offer.ticketCta}
@@ -140,57 +119,31 @@ function OpenHalf({ tier, days }: { tier: Tier; days: number | null }) {
         ) : null}
       </article>
       <div className="pass__foot">
-        <p className="pass__compare">
-          <span className="label">{offer.compare.label}</span>
-          <b className="d">{offer.compare.standard}</b>
-          <span>{offer.compare.per}</span>
-          <span className="pass__plus">{offer.compare.plus}</span>
-        </p>
         <p className="pass__fine">{offer.fine}</p>
       </div>
     </div>
   )
 }
 
-/** O canhoto: o grupo seguinte. Mesmo quadrado do card I, em marinho mais claro,
-    conteúdo borrado e "Coming soon" + cadeado no centro. O leitor de tela recebe o
-    conteúdo inteiro em sr-only (o borrado e o selo do centro são aria-hidden). */
-function NextHalf({ tier }: { tier: Tier }) {
+/** O canhoto: o cupom do uniforme, nítido, no mesmo quadrado do card I em marinho
+    um degrau mais claro. Não é um grupo à venda: é o que vem junto com a oferta. */
+function StubHalf() {
   return (
     <div className="pass__half pass__half--next">
-      <HalfHead tier={tier} pill={offer.lockedPill} tone="next" />
-      <article className="tk tk--next rise" aria-label={`${tier.order} · ${tier.label}`}>
-        <p className="sr-only">
-          {offer.comingSoon}. {tier.perk.title}. {offer.lockedSamePrice}.
+      <HalfHead pill={offer.stubPill} tone="next" />
+      <article className="tk tk--next tk--stub rise" aria-label={`${offer.stub.big} ${offer.stub.bigSub}`}>
+        <p className="tk__price">
+          <span className="tk__amount d">{offer.stub.big}</span>
+          <span className="tk__per">{offer.stub.bigSub}</span>
         </p>
-        <div className="tk__blur" aria-hidden="true">
-          <p className="tk__price">
-            <span className="tk__amount d">{tier.perk.big ?? tier.perk.short}</span>
-            {tier.perk.bigSub ? <span className="tk__per">{tier.perk.bigSub}</span> : null}
-          </p>
-          <p className="tk__enroll d">{offer.enrollmentLine}</p>
-          <p className="tk__perk">
-            <Tri />
-            <span>{offer.lockedSamePrice}</span>
-          </p>
-          <div className="tk__seats">
-            <div className="tk__seatrow label">
-              <span>{tier.label}</span>
-            </div>
-            <div className="tk__bar">
-              <span />
-            </div>
-          </div>
-        </div>
-        <span className="tk__soon" aria-hidden="true">
-          <span className="tk__lock">
-            <Lock />
-          </span>
-          <span className="tk__soont">{offer.comingSoon}</span>
-        </span>
+        <p className="tk__enroll d">{offer.stub.line}</p>
+        <p className="tk__perk">
+          <Tri />
+          <span>{offer.stub.perk}</span>
+        </p>
       </article>
       <div className="pass__foot">
-        <p className="pass__note">{tier.note}</p>
+        <p className="pass__note">{offer.stubNote}</p>
       </div>
     </div>
   )

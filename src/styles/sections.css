@@ -864,6 +864,14 @@ html.motion .pass__pill--open i {
   background: var(--navy-2);
   box-shadow: 0 24px 40px -26px rgb(0 0 0 / 0.6), inset 0 0 0 1px rgb(var(--paper-rgb) / 0.08);
 }
+/* o canhoto da oferta de $97: o cupom do uniforme, nítido, centrado na altura do card I */
+.tk--stub {
+  align-content: center;
+  gap: 12px;
+}
+.tk--stub .tk__perk svg {
+  color: var(--red-hi);
+}
 .tk__blur {
   display: grid;
   gap: 8px;

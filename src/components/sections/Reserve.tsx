@@ -9,7 +9,7 @@
      │título    │  ┃título    ┃  ┆título    ┆
      │texto     │  ┃texto     ┃  ┆texto     ┆
      └──────────┘  ┗━━━━━━━━━━┛  └┄┄┄┄┄┄┄┄┄┄┘
-              [ Claim my Founding Member spot ]
+              [ Claim my spot ]
      ▓▓▓ tatame vermelho ═══ a faixa branca ═══▐█▌▌ ▏═ ▓▓▓  ← o divisor da seção
 
    A cena fica no palco (sticky CSS) enquanto a rolagem anda. O passo do

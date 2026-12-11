@@ -25,13 +25,13 @@ export default {
     "leadWebhookUuid": "jQzgFnMtiWeM5IaFK40N"
   },
   "copy": {
-    "eyebrow": "Founding Members",
+    "eyebrow": "Opening Offer",
     "panelTitle": "Join before we open.",
     "panelText": "Nothing is charged today. We hold your spot and confirm it with you before the doors open.",
     "formTitle": "Hold my spot",
     "formText": "",
     "submit": "Hold my spot",
-    "doneTitle": "You're on the Founding list."
+    "doneTitle": "You're on the list."
   },
   "source": "Landing Page - Founding Members",
   "tracking": {
