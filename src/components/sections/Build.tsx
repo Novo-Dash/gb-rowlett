@@ -2,9 +2,9 @@
    [IV] A obra (= Why Us) — "The academy is new. That's your advantage."
 
    Pastilha vermelha com a etapa atual (vem do dado; pendente = marcador)
-   e cinco fotos REAIS em fila de borda a borda, cantos retos, véu marinho
+   e dez fotos REAIS da academia pronta em duas filas de borda a borda, cantos retos, véu marinho
    a 18% em repouso. Hover: as outras quatro caem a 45%, a apontada sobe,
-   cresce e perde o véu (CSS puro, sem estado). As fotos da obra são
+   cresce e perde o véu (CSS puro, sem estado). As fotos são
    prova: sem filtro que as faça parecer render. As três razões de "why us"
    ficam ACIMA das fotos como tópicos: só o título, com o triângulo GB
    vermelho de marcador; o botão fica centralizado embaixo da fila.
@@ -55,7 +55,7 @@ export function Build() {
         </ul>
       </div>
 
-      {/* duas fileiras: a pintura (a mais recente) em cima, a obra de antes embaixo */}
+      {/* duas fileiras da academia pronta (fotos do cliente, 16 dez 2026) */}
       <PhotoRow label={build.rowsLabel.latest} stages={build.latest} />
       <PhotoRow label={build.rowsLabel.earlier} stages={build.stages} />
 

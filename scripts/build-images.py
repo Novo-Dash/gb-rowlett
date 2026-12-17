@@ -8,9 +8,14 @@ foto de origem nunca muda o layout. HEIC do iPhone entra direto (pillow-heif).
 
 Origens em brand/ (fora do git): brand/drive/<pasta>/ (Drive do cliente),
 brand/lindale/ (fotos da GB Lindale usadas como placeholder MARCADO),
-brand/logo/. Uso: python scripts/build-images.py
+brand/logo/. Uso: python scripts/build-images.py [nome ...]
+(com nomes, gera só essas e mantém o resto do manifesto).
+
+As imagens saem da Vercel com cache immutable de 1 ano: foto nova = NOME novo,
+nunca o mesmo arquivo por cima (senão quem já visitou continua vendo a antiga).
 """
 import json
+import sys
 from pathlib import Path
 from PIL import Image, ImageOps, ImageEnhance
 from pillow_heif import register_heif_opener
@@ -25,46 +30,45 @@ OUT.mkdir(parents=True, exist_ok=True)
 D = "drive/10-08"
 O = "drive/obras"
 F = "drive/fotos"
+N = "academia-nova-2026-12-16"  # a academia pronta (ClickUp 17twvjxb8an)
 
-# nome, origem (relativa a brand/), (w, h), larguras, foco (x, y), [q_avif]
+# nome, origem (relativa a brand/), (w, h), larguras, foco (x, y), [q_avif], [caixa (x0, y0, x1, y1) 0–1 antes do recorte]
 IMAGES = [
-    # hero (Adryan, 9 out 2026): a fachada com a chegada do tatame. Três recortes de direção de
-    # arte: celular em pé (5:9, a fachada), desktop 16:9 e ultrawide ~2,4:1 (telas com proporção ≥ 2:1).
-    ("hero-d",     "hero/desktop.webp",    (16, 9), [1280, 1920], (0.5, 0.5), 50),
-    ("hero-w",     "hero/ultrawide.webp",  (425, 152), [1920, 2550], (0.5, 0.5), 50),
-    ("film-m",     "hero/mobile.webp",     (5, 9),  [420, 600],   (0.5, 0.5), 46),
+    # hero (16 dez 2026): o tatame pronto com o letreiro na parede. O recorte põe o letreiro
+    # ACIMA do título (nunca atrás dele). Celular 5:9, desktop 16:9 e ultrawide ~2,8:1.
+    ("mat-d",      f"{N}/IMG_2450.jpg",    (16, 9), [1280, 1920], (0.5, 0.5), 50, (0, 0.4193, 1, 0.7357)),
+    ("mat-w",      f"{N}/IMG_2450.jpg",    (425, 152), [1920, 2550], (0.5, 0.5), 50, (0, 0.4510, 1, 0.6522)),
+    ("mat-m",      f"{N}/IMG_2450.jpg",    (5, 9),  [420, 600, 840], (0.5, 0.5), 46, (0.323, 0.377, 0.916, 0.977)),
     ("logo",       "logo/gb-mark.png",     (1, 1),  [112, 160],   (0.5, 0.5)),
     # programas 3/4: fotos novas do Adryan (9 out 2026), já tratadas, 394px de origem
     ("p-lc1",      "programs/p-lc1.webp",     (3, 4),  [360, 600],   (0.5, 0.5)),
     ("p-lc2",      "programs/p-lc2.webp",     (3, 4),  [360, 600],   (0.5, 0.5)),
     ("p-juniors",  "programs/p-juniors.webp", (3, 4),  [360, 600],   (0.5, 0.5)),
     ("p-adults",   "programs/p-adults.webp",  (3, 4),  [360, 600],   (0.5, 0.5)),
-    # a obra 4/5 — fotos reais de Obras GB (sem filtro que pareça render)
-    ("build-1",    f"{O}/IMG_0704.HEIC",   (4, 5),  [360, 640, 1280],   (0.5, 0.45)),
-    ("build-2",    f"{O}/IMG_1605.HEIC",   (4, 5),  [360, 640, 1280],   (0.5, 0.5)),
-    ("build-3",    f"{O}/IMG_1604.HEIC",   (4, 5),  [360, 640, 1280],   (0.5, 0.5)),
-    ("build-4",    f"{O}/IMG_1602.HEIC",   (4, 5),  [360, 640, 1280],   (0.5, 0.5)),
-    ("build-5",    f"{O}/IMG_0712.HEIC",   (4, 5),  [360, 640, 1280],   (0.5, 0.42)),
-    # a obra, fase da pintura (cliente, 20 out 2026): a segunda fileira da galeria
-    ("build-6",    "drive/fotos-out/IMG_1830.HEIC", (4, 5), [360, 640, 1280], (0.5, 0.5)),
-    ("build-7",    "drive/fotos-out/IMG_1820.HEIC", (4, 5), [360, 640, 1280], (0.45, 0.5)),
-    ("build-8",    "drive/fotos-out/IMG_1829.HEIC", (4, 5), [360, 640, 1280], (0.5, 0.5)),
-    ("build-9",    "drive/fotos-out/IMG_1821.HEIC", (4, 5), [360, 640, 1280], (0.5, 0.5)),
-    ("build-10",   "drive/fotos-out/IMG_1815.HEIC", (4, 5), [360, 640, 1280], (0.5, 0.5)),
+    # a academia pronta 4/5 (cliente, 16 dez 2026): as duas fileiras de "Behind the doors"
+    ("room-1",     f"{N}/IMG_2344.jpg",    (4, 5),  [360, 640, 1280], (0.5, 0.62)),
+    ("room-2",     f"{N}/IMG_2451.jpg",    (4, 5),  [360, 640, 1280], (0.5, 0.5)),
+    ("room-3",     f"{N}/IMG_2453.jpg",    (4, 5),  [360, 640, 1280], (0.5, 0.52)),
+    ("room-4",     f"{N}/IMG_2349.jpg",    (4, 5),  [360, 640, 1280], (0.45, 0.5)),
+    ("room-5",     f"{N}/IMG_2456.jpg",    (4, 5),  [360, 640, 1280], (0.5, 0.45)),
+    ("room-6",     f"{N}/IMG_2322.jpg",    (4, 5),  [360, 640, 1280], (0.5, 0.5)),
+    ("room-7",     f"{N}/IMG_2448.jpg",    (4, 5),  [360, 640, 1280], (0.5, 0.5)),
+    ("room-8",     f"{N}/IMG_2344.jpg",    (4, 5),  [360, 640, 1280], (0.5, 0.5), 58, (0.0, 0.46, 0.4, 0.74)),
+    ("room-9",     f"{N}/IMG_2452.jpg",    (4, 5),  [360, 640, 1280], (0.5, 0.5)),
+    ("room-10",    f"{N}/IMG_2344.jpg",    (4, 5),  [360, 640, 1280], (0.5, 0.5), 58, (0.6, 0.37, 1.0, 0.65)),
     # para os pais 4/5: as fotos dos três cards (Adryan, 9 out 2026), já tratadas
     ("parents-1",  "parents/1.webp",      (517, 549), [360, 517], (0.5, 0.5)),
     ("parents-2",  "parents/2.webp",      (517, 549), [360, 517], (0.5, 0.5)),
     ("parents-3",  "parents/3.webp",      (517, 549), [360, 517], (0.5, 0.5)),
     # sem experiência: o recorte do coach sem fundo (PNG/WebP com alfa), de pé na borda da seção
     ("coach",      "coach/coach.webp",     (599, 616), [480, 800, 1198], (0.5, 0.5)),
-    # abertura: fachada 16/9 a 30%
-    ("opening",    f"{O}/IMG_0713.HEIC",   (16, 9), [960, 1440, 1920], (0.5, 0.35), 48),
-    # fachada 1/1 encostada no pino do mapa
+    # abertura: a recepção e as portas de vidro, 16/9, ao fundo (sem letreiro atrás do título)
+    ("doors",      f"{N}/IMG_2453.jpg",    (16, 9), [960, 1440, 1920], (0.5, 0.53), 48),
 ]
 
 # Fotos de celular e de câmera convivem: a mesma curva (contraste +6, saturação −8).
-# As da obra ficam cruas (são prova); as dos programas já chegaram tratadas. O logo não é foto.
-RAW = {"hero-d", "hero-w", "film-m", "parents-1", "parents-2", "parents-3", "p-lc1", "p-lc2", "p-juniors", "p-adults", "logo", "build-1", "build-2", "build-3", "build-4", "build-5", "build-6", "build-7", "build-8", "build-9", "build-10", "opening"}
+# As da academia ficam cruas (são prova); as dos programas já chegaram tratadas. O logo não é foto.
+RAW = {"parents-1", "parents-2", "parents-3", "p-lc1", "p-lc2", "p-juniors", "p-adults", "logo", "mat-d", "mat-w", "mat-m", "doors", *(f"room-{i}" for i in range(1, 11))}
 
 
 def crop_to(im: Image.Image, ratio, focus):
@@ -81,12 +85,21 @@ def crop_to(im: Image.Image, ratio, focus):
 
 
 def main():
+    only = set(sys.argv[1:])
+    path = ROOT / "src" / "data" / "media.json"
+    old = json.loads(path.read_text(encoding="utf-8")) if only else {}
     manifest = {}
     for name, src, ratio, widths, focus, *rest in IMAGES:
+        if only and name not in only:
+            manifest[name] = old[name]
+            continue
         q_avif = rest[0] if rest else 58
         src_im = ImageOps.exif_transpose(Image.open(BRAND / src))
         has_alpha = src_im.mode in ("RGBA", "LA") or (src_im.mode == "P" and "transparency" in src_im.info)
         im = src_im.convert("RGBA" if has_alpha else "RGB")
+        if len(rest) > 1:
+            x0, y0, x1, y1 = rest[1]
+            im = im.crop((round(x0 * im.width), round(y0 * im.height), round(x1 * im.width), round(y1 * im.height)))
         im = crop_to(im, ratio, focus)
         if name not in RAW and not has_alpha:
             im = ImageEnhance.Contrast(im).enhance(1.06)
@@ -100,7 +113,7 @@ def main():
             made.append(w)
         manifest[name] = {"ratio": list(ratio), "widths": made}
         print(f"{name:10s} {ratio} {made}  (origem {im.width}px)")
-    (ROOT / "src" / "data" / "media.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
+    path.write_text(json.dumps(manifest, indent=1), encoding="utf-8")
 
 
 if __name__ == "__main__":

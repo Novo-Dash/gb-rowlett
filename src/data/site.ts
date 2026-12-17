@@ -252,23 +252,22 @@ export const build = {
   phase: null as string | null,
   phasePending: 'Current stage of the build',
   phaseLabel: 'Right now',
-  /** Cinco fotos reais (Obras GB). `title` descreve CADA foto: vira o alt. */
-  stages: [
-    { id: 'sign', image: 'build-1', title: 'A crane lifting the Gracie Barra sign onto the storefront' },
-    { id: 'room', image: 'build-2', title: 'The main room with new drywall, ducts overhead and the concrete floor still bare' },
-    { id: 'walls', image: 'build-3', title: 'Framed walls and a doorway in the back of the academy' },
-    { id: 'doors', image: 'build-4', title: 'New walls and a doorway, drywall still unpainted' },
-    { id: 'front', image: 'build-5', title: 'The storefront with the Gracie Barra Jiu-Jitsu & Self-Defense sign installed' },
-  ] as const,
-  /** A fase da pintura (fotos do cliente, 20 out 2026): a fileira de cima, a mais recente. */
+  /** A academia pronta (fotos do cliente, 16 dez 2026). `title` descreve CADA foto: vira o alt. */
   latest: [
-    { id: 'painted', image: 'build-6', title: 'The main training room with the ceiling painted black and the walls white' },
-    { id: 'painter', image: 'build-7', title: 'A painter on a scaffold spraying the ceiling black' },
-    { id: 'wide', image: 'build-8', title: 'The open training floor with scaffolds and paint buckets, ceiling freshly painted' },
-    { id: 'spray', image: 'build-9', title: 'Painting the ceiling while the floor is still covered' },
-    { id: 'black-doors', image: 'build-10', title: 'New doors painted black, tape still on the frames' },
+    { id: 'lounge', image: 'room-1', title: 'The finished academy seen from the lounge: armchairs and stools, then the blue mat and the Gracie Barra wall' },
+    { id: 'mat', image: 'room-2', title: 'The blue mat with the Gracie Barra Rowlett logo on the padded wall' },
+    { id: 'desk', image: 'room-3', title: 'The mat with the front desk and the glass entrance behind it' },
+    { id: 'wall', image: 'room-4', title: 'The Gracie Barra Rowlett, Texas logo on the blue padded wall' },
+    { id: 'front', image: 'room-5', title: 'The storefront with the Gracie Barra Jiu-Jitsu & Self-Defense sign' },
   ] as const,
-  rowsLabel: { latest: 'The build now: painting', earlier: 'The build earlier: sign, walls and drywall' },
+  stages: [
+    { id: 'rolls', image: 'room-6', title: 'Rolls of blue mat being laid out on the training floor' },
+    { id: 'floor', image: 'room-7', title: 'The full training floor covered in blue mat, with the front desk at the back' },
+    { id: 'chairs', image: 'room-8', title: 'White armchairs in the lounge beside a table with Gracie Barra Rowlett gear' },
+    { id: 'wide', image: 'room-9', title: 'The open training floor seen from the mat, with the entrance in the distance' },
+    { id: 'gear', image: 'room-10', title: 'A rack of Gracie Barra T-shirts next to the mat' },
+  ] as const,
+  rowsLabel: { latest: 'The academy: lounge, mat, front desk and storefront', earlier: 'More of the academy: mats, training floor and gear' },
   /** As razões de "why us", só o título (tópicos). */
   plates: ['Beginners are the plan, not the exception.', 'One trip for the whole family.'],
   cta: 'Claim my spot',

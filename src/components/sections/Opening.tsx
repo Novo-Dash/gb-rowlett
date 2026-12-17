@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════
-   [X] Abertura — na ÚNICA banda escura do corpo (--night), com a fachada
+   [X] Abertura — na ÚNICA banda escura do corpo (--night), com a recepção
    a 30% ao fundo. "The doors open soon." em red-glow com duplicado e o
    registro em <dl> de 4 colunas ("Opening date: Coming soon"). Fundo e véu em preto.
    Sem contador: a data da abertura está em aberto (a vistoria atrasou,
@@ -18,7 +18,7 @@ export function Opening() {
   return (
     <section id="opening" className="open on-dark" aria-labelledby="opening-title">
       <div className="open__bg" aria-hidden="true">
-        <Pic name="opening" alt="" sizes="100vw" />
+        <Pic name="doors" alt="" sizes="100vw" />
         <span className="open__veil" />
       </div>
       <div className="shell open__in">
